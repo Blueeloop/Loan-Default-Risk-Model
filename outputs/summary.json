@@ -1,0 +1,48 @@
+{
+  "rows": 30000,
+  "default_rate": 0.2212,
+  "train_size": 22500,
+  "test_size": 7500,
+  "best_model": "LightGBM",
+  "metrics": {
+    "LightGBM": {
+      "roc_auc": 0.7726074611936015,
+      "pr_auc": 0.5496259704285471,
+      "brier": 0.17047034329557398
+    },
+    "Logistic Regression": {
+      "roc_auc": 0.7526894902994452,
+      "pr_auc": 0.49636730360932213,
+      "brier": 0.1936365781390399
+    },
+    "Simple credit rule (PAY_0/utilization)": {
+      "roc_auc": 0.7233283891726286,
+      "pr_auc": 0.4197954457937564,
+      "brier": 0.1741146666666667
+    }
+  },
+  "recommended_threshold": 0.49,
+  "threshold_precision": 0.4602247191011236,
+  "threshold_recall": 0.6172393007836046,
+  "threshold_flagged_rate": 0.2966666666666667,
+  "threshold_total_expected_cost_k": 28074.91332,
+  "threshold_loss_bad_approved_k": 19646.4414,
+  "threshold_profit_forgone_k": 8428.47192,
+  "breakeven_pd": 0.23076923076923075,
+  "top_decile_default_rate": 0.6946666666666667,
+  "top_decile_lift": 3.140446051838457,
+  "top_decile_cum_default_capture": 0.3140446051838457,
+  "assumptions": {
+    "LGD": 0.6,
+    "MARGIN": 0.18,
+    "COST_REVIEW_K": 0.0,
+    "breakeven_pd": 0.23076923076923075,
+    "ead_proxy": "BILL_AMT1 (current bill, k NTD, capped >=0)",
+    "note": "Scenario assumptions for expected-loss framing, not accounting actuals."
+  },
+  "watchouts": [
+    "No vintage/time column in source -> true out-of-time split not possible; stratified random split used.",
+    "No rejected-applicant data -> reject inference not observable; model trained on accepted/performed book only.",
+    "PDs are ranking scores; calibrate before production/capital use."
+  ]
+}
